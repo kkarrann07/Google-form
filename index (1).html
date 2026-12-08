@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CEC2001 MCQ Exam</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f3f5f8;color:#18212f}
+header{background:#14365c;color:#fff;padding:16px}header div,main{max-width:860px;margin:auto}h1{font-size:20px;margin:0}
+main{padding:16px}.card{background:#fff;border:1px solid #dbe1ea;border-radius:10px;padding:18px;margin-bottom:14px}
+nav{display:flex;gap:8px;margin-bottom:14px}button{font:inherit;padding:9px 16px;border-radius:8px;border:1px solid #14365c;background:#14365c;color:#fff;cursor:pointer}
+button.alt{background:#fff;color:#14365c}button:disabled{opacity:.5}
+input[type=text],input[type=email],input[type=password]{display:block;width:100%;font:inherit;padding:9px;margin:4px 0 12px;border:1px solid #b8c2d1;border-radius:8px}
+label.opt{display:block;padding:8px 10px;border:1px solid #dbe1ea;border-radius:8px;margin-top:8px;cursor:pointer}
+#bar{position:sticky;top:0;display:flex;justify-content:space-between;font-weight:600;background:#fff8e1;border:1px solid #e6cf85;border-radius:8px;padding:10px 14px;margin-bottom:14px}
+.ok{color:#17713a}.no{color:#b3261e}.msg{color:#b3261e;min-height:1.5em}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #dbe1ea;padding:6px 8px;text-align:left;white-space:nowrap}
+[hidden]{display:none!important}
+</style></head><body>
+<header><div><h1>CEC2001 – Introduction to E-Commerce</h1>Online MCQ Examination · 20 questions · 20 minutes · 20 marks</div></header>
+<main>
+<section>
+ <form id="startForm" class="card">
+  <label>Full name<input type="text" id="name" required maxlength="80"></label>
+  <label>Registration number<input type="text" id="reg" required maxlength="30"></label>
+  <p>This is a practice test. Marks are shown to you and are not saved.</p>
+  <button>Start Test</button>
+ </form>
+ <div id="exam" hidden><div id="bar"><span id="count"></span><span id="timer"></span></div>
+  <form id="quiz"></form><button id="submit">Submit Test</button></div>
+ <div id="result" hidden></div>
+</section>
+</main>
+<script>
+const Q=[{"m": 1, "q": "Which statement best describes E-Commerce?", "o": ["Digitally enabled commercial transactions between organizations and individuals", "Any use of a computer inside an office", "Only advertising on social media", "Manufacturing goods with automated machines"], "a": "A", "w": "E-Commerce is about digitally enabled transactions that exchange value."}, {"m": 1, "q": "The feature of E-Commerce technology that makes it available everywhere, at any time, is called:", "o": ["Information density", "Ubiquity", "Personalization", "Richness"], "a": "B", "w": "Ubiquity removes the limits of place and time on a marketplace."}, {"m": 1, "q": "An online store selling clothes directly to individual shoppers is an example of:", "o": ["B2B", "C2C", "B2C", "G2B"], "a": "C", "w": "B2C is a business selling to consumers."}, {"m": 1, "q": "A steel supplier selling raw material to a car manufacturer through an online platform is:", "o": ["B2C", "B2B", "C2C", "C2B"], "a": "B", "w": "Both parties are businesses."}, {"m": 1, "q": "Which is the best example of C2C E-Commerce?", "o": ["A company buying software licences online", "A bank offering net banking", "A brand selling shoes on its own website", "One individual selling a used phone to another on an online marketplace"], "a": "D", "w": "In C2C, consumers sell to other consumers."}, {"m": 1, "q": "Which set gives the three broad organizing themes used to study E-Commerce?", "o": ["Hardware, software and networks", "Product, price and promotion", "Technology, business and society", "Input, process and output"], "a": "C", "w": "E-Commerce is studied through technology, business and society."}, {"m": 1, "q": "An E-Commerce business strategy is mainly:", "o": ["A long-term plan to earn profit and gain advantage using the Internet and Web", "A list of programming languages", "The colour theme of a website", "A daily attendance record"], "a": "A", "w": "Strategy sets long-term direction for competitive advantage."}, {"m": 1, "q": "A business process is best described as:", "o": ["A single piece of computer hardware", "A set of related activities that produces a business result", "A type of web browser", "A legal document for company registration"], "a": "B", "w": "Processes link activities such as ordering, payment and delivery."}, {"m": 1, "q": "When an online order is placed, why must sales, inventory, finance and delivery coordinate?", "o": ["So the order is fulfilled accurately and on time", "So each department can keep separate, unshared records", "So the customer has to repeat the order to each team", "So the website can be switched off"], "a": "A", "w": "Coordination across functions is needed to fulfil an order."}, {"m": 1, "q": "A strategy where a firm offers a product with unique features that set it apart from rivals is:", "o": ["Cost leadership", "Differentiation", "Liquidation", "Outsourcing"], "a": "B", "w": "Differentiation competes on uniqueness rather than only price."}, {"m": 2, "q": "Which statement about the Internet and the Web is correct?", "o": ["They are exactly the same thing", "The Web is a service that runs on the Internet", "The Internet is a service that runs on the Web", "The Web works only without a network"], "a": "B", "w": "The Internet is the network; the Web is one service on it."}, {"m": 2, "q": "The main role of an Internet Service Provider (ISP) is to:", "o": ["Design company logos", "Manufacture computers", "Provide users and organizations with access to the Internet", "Write website content"], "a": "C", "w": "ISPs connect customers to the Internet."}, {"m": 2, "q": "HTTPS differs from HTTP mainly because HTTPS:", "o": ["Encrypts communication between browser and server", "Works only on mobile phones", "Removes the need for a web server", "Is a programming language"], "a": "A", "w": "HTTPS protects HTTP traffic with TLS encryption."}, {"m": 2, "q": "Which of the following is a web browser?", "o": ["MySQL", "Mozilla Firefox", "Apache HTTP Server", "Linux"], "a": "B", "w": "Firefox is software used to view web pages."}, {"m": 2, "q": "What should be done first when planning an E-Commerce presence?", "o": ["Buy the most expensive server", "Choose the page background colour", "Define the business vision, objectives and target audience", "Print advertising leaflets"], "a": "C", "w": "Technology choices follow from goals and audience."}, {"m": 2, "q": "Which item is hardware needed to host an E-Commerce site?", "o": ["Server computer", "Shopping cart program", "Operating system", "Content management system"], "a": "A", "w": "A server is physical equipment; the others are software."}, {"m": 2, "q": "A Content Management System (CMS) is used to:", "o": ["Supply electricity to servers", "Provide Internet connections", "Create, edit and publish website content without coding every page", "Cool the data centre"], "a": "C", "w": "WordPress is a common example of a CMS."}, {"m": 2, "q": "A native mobile application is one that:", "o": ["Runs only inside a desktop browser", "Is built for a particular mobile operating system and installed on the device", "Cannot use device features", "Is a printed catalogue"], "a": "B", "w": "Native apps target a platform such as Android or iOS."}, {"m": 2, "q": "A responsive website is one that:", "o": ["Replies to e-mail automatically", "Opens only on large monitors", "Adjusts its layout to suit different screen sizes", "Needs a separate address for every phone model"], "a": "C", "w": "Responsive design adapts one site to many screens."}, {"m": 2, "q": "A key advantage of a responsive mobile website over a native app is that it:", "o": ["Works through a browser without installation", "Always works without any Internet connection", "Is available only from an app store", "Needs separate code for every device"], "a": "A", "w": "Users reach it by URL on any device with a browser."}];
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+let end,tick,done=false;
+const answers=()=>Q.map((_,i)=>(document.querySelector(`input[name=q${i}]:checked`)||{}).value||"");
+const progress=()=>$("count").textContent=`Answered ${answers().filter(Boolean).length} / ${Q.length}`;
+$("startForm").onsubmit=e=>{e.preventDefault();
+ $("quiz").replaceChildren(...Q.map((q,i)=>{const c=el("div",undefined,"card");c.append(el("small","Module "+q.m),el("div",`${i+1}. ${q.q}`));
+  q.o.forEach((o,j)=>{const l=el("label",undefined,"opt"),r=el("input");r.type="radio";r.name="q"+i;r.value="ABCD"[j];l.append(r,` ${r.value}. ${o}`);c.append(l)});return c}));
+ $("startForm").hidden=true;$("exam").hidden=false;end=Date.now()+20*60*1000;progress();clock();tick=setInterval(clock,500)};
+$("quiz").onchange=progress;
+function clock(){const s=Math.max(0,Math.ceil((end-Date.now())/1000));$("timer").textContent=`Time left ${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;if(!s)finish()}
+$("submit").onclick=()=>{const left=answers().filter(a=>!a).length;if(confirm(left?`${left} question(s) unanswered. Submit anyway?`:"Submit your test?"))finish()};
+function finish(){
+ if(done)return;done=true;clearInterval(tick);const a=answers(),score=Q.filter((q,i)=>a[i]===q.a).length;
+ $("exam").hidden=true;const box=$("result");box.hidden=false;
+ const top=el("div",undefined,"card");top.append(el("h2",`Score: ${score} / ${Q.length} (${score*100/Q.length}%)`),el("p",`${$("name").value} · ${$("reg").value}`),el("p",`Attempted: ${a.filter(Boolean).length} of ${Q.length}`));box.append(top);
+ Q.forEach((q,i)=>{const c=el("div",undefined,"card"),t=k=>k?`${k}. ${q.o["ABCD".indexOf(k)]}`:"Not answered";
+  c.append(el("div",`${i+1}. ${q.q}`),el("div","Your answer: "+t(a[i]),a[i]===q.a?"ok":"no"),el("div","Correct answer: "+t(q.a)),el("small",q.w));box.append(c)});
+ scrollTo(0,0)}
+</script></body></html>
